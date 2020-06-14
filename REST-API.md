@@ -1,4 +1,27 @@
 # REST API documentation
+
+## General
+### Message fields
+* `id` - ID in UUID format.
+* `body` - Message body (UTF-8 string).
+* `state.status` - Message status (`Available` or `Transit`).
+* `state.tries` - Reservation tries.
+* `state.max_tries` - Max reservation tries. If current count is equal to max count, then GC will collect the message.
+* `time.offset` - Timezone offset in seconds. For example, offset of timezone UTC+3 is `10800`.
+* `time.timestamp` - Timestamp of message push (with local offset).
+* `time.delay` - Timestamp of message delay (with local offset).
+* `time.timeout.max` - Max execution time of message in seconds.
+* `time.timeout.obtained_at` - Timestamp of message reservation (with local offset).
+
+### Errors
+#### Queue not found
+```json
+{
+    "status": 404,
+    "message": "Queue not found"
+}
+```
+
 ## Pop message from queue
 ### Schema
 `GET /<queue>`
@@ -173,12 +196,3 @@ Get queue message count.
 
 ### Description
 Delete all messages in queue.
-
-## General errors
-### Queue not found
-```json
-{
-    "status": 404,
-    "message": "Queue not found"
-}
-```
