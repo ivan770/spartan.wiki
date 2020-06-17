@@ -15,11 +15,9 @@
 
 ### Errors
 #### Queue not found
-```json
-{
-    "status": 404,
-    "message": "Queue not found"
-}
+HTTP status code: **404**
+```
+Queue not found
 ```
 
 ## Pop message from queue
@@ -51,11 +49,9 @@
 ```
 
 #### Response (no message available)
-```json
-{
-    "status": 404,
-    "message": "No message available"
-}
+HTTP status code: **404**
+```
+No message available
 ```
 
 ### Description
@@ -80,7 +76,7 @@ Messages without delay are returned in order that they are sent.
 
 #### Response
 ```json
-{}
+null
 ```
 
 ### Description
@@ -132,11 +128,9 @@ Only `body` key is required, as every other key has a default value:
 ```
 
 #### Response (message not found)
-```json
-{
-    "status": 404,
-    "message": "Message not found"
-}
+HTTP status code: **404**
+```
+Message not found
 ```
 
 ### Description
@@ -155,15 +149,13 @@ Delete message from queue.
 
 #### Response (success)
 ```json
-{}
+null
 ```
 
 #### Response (message not found)
-```json
-{
-    "status": 404,
-    "message": "Message not found"
-}
+HTTP status code: **404**
+```
+Message not found
 ```
 
 ### Description
@@ -191,7 +183,7 @@ Get queue message count.
 
 #### Response (success)
 ```json
-{}
+null
 ```
 
 ### Description
