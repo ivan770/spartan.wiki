@@ -8,10 +8,10 @@
 * `state.tries` - Reservation tries.
 * `state.max_tries` - Max reservation tries. If current count is equal to max count, then GC will collect the message.
 * `time.offset` - Timezone offset in seconds. For example, offset of timezone UTC+3 is `10800`.
-* `time.timestamp` - Timestamp of message push (with local offset).
-* `time.delay` - Timestamp of message delay (with local offset).
+* `time.timestamp` - RFC 3339 datetime of message push.
+* `time.delay` - RFC 3339 datetime of message delay.
 * `time.timeout.max` - Max execution time of message in seconds.
-* `time.timeout.obtained_at` - Timestamp of message reservation (with local offset).
+* `time.timeout.obtained_at` - RFC 3339 datetime of message reservation.
 
 ### Errors
 #### Queue not found
@@ -36,12 +36,11 @@ Queue not found
             "max_tries": 3
         },
         "time": {
-            "offset": 3600,
-            "timestamp": 1592138530,
-            "delay": 1592138540,
+            "dispatched_at": "2020-12-21T14:33:25+01:00",
+            "delay": "2020-12-21T14:33:30+01:00",
             "timeout": {
                 "max": 60,
-                "obtained_at": 1592138545
+                "obtained_at": "2020-12-21T14:33:35+01:00"
             }
         }
     }
@@ -115,12 +114,11 @@ Only `body` key is required, as every other key has a default value:
             "max_tries": 3
         },
         "time": {
-            "offset": 3600,
-            "timestamp": 1592138530,
-            "delay": 1592138540,
+            "dispatched_at": "2020-12-21T14:33:25+01:00",
+            "delay": "2020-12-21T14:33:30+01:00",
             "timeout": {
                 "max": 60,
-                "obtained_at": 1592138545
+                "obtained_at": "2020-12-21T14:33:35+01:00"
             }
         }
     }
